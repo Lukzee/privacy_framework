@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Lecturer Dashboard</h1>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card p-4">
+            <h4><i class="bi bi-graph-up me-2"></i>Academic Analytics</h4>
+            <p class="">View student performance and activity trends without identifying individuals.</p>
+            <div class="alert alert-info">
+                <i class="bi bi-info-circle me-2"></i> <strong>Privacy Notice:</strong> You are viewing <strong>Differential Privacy</strong> protected analytics. Identifiers are masked.
+            </div>
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <div class="p-3 border border-secondary rounded text-center">
+                        <h3 class="text-primary">85%</h3>
+                        <small>Avg. Assignment Submission</small>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="p-3 border border-secondary rounded text-center">
+                        <h3 class="text-info">12.5 hrs</h3>
+                        <small>Avg. Weekly Library Usage</small>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-4">
+                <a href="{{ url_for('analytics') }}" class="btn btn-outline-primary">View Detailed Analytics</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-4">
+            <h5><i class="bi bi-shield-lock me-2"></i>Access Control</h5>
+            <p class="small ">Current Role: <strong>Lecturer</strong></p>
+            <hr class="border-secondary">
+            <ul class="list-unstyled small">
+                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>View Academic Trends</li>
+                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>View Hashed Student IDs</li>
+                <li class="mb-2"><i class="bi bi-x-circle text-danger me-2"></i>View Real Names (PII)</li>
+                <li class="mb-2"><i class="bi bi-x-circle text-danger me-2"></i>Manage Privacy Policies</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

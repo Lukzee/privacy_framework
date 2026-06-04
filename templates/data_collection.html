@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Data Collection & Integration</h1>
+</div>
+
+<div class="card p-4">
+    <h3>Simulate Data Generation</h3>
+    <p class="">Generate synthetic online and offline digital footprints for students.</p>
+    <form action="{{ url_for('generate_data') }}" method="POST" class="row g-3">
+        <div class="col-auto">
+            <label class="col-form-label">Number of Records:</label>
+        </div>
+        <div class="col-auto">
+            <input type="number" name="num_records" class="form-control bg-dark text-white border-secondary" value="100" min="10" max="50000">
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-gear-fill me-2"></i>Generate & Integrate</button>
+        </div>
+    </form>
+</div>
+
+{% if records %}
+<div class="card mt-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Integrated Student Records (Sample)</h5>
+        <span class="badge bg-primary">{{ records|length }} Records Integrated</span>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover table-sm">
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Name</th>
+                        <th>Dept</th>
+                        <th>Online Trace (IP)</th>
+                        <th>Offline Trace (Campus)</th>
+                        <th>Library Usage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in records[:15] %}
+                    <tr>
+                        <td>{{ record.student_id }}</td>
+                        <td>{{ record.name }}</td>
+                        <td>{{ record.department }}</td>
+                        <td><code class="text-info">{{ record.ip_address }}</code></td>
+                        <td><span class="badge bg-secondary">{{ record.campus_movement }}</span></td>
+                        <td>{{ record.library_usage }} hrs</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% if records|length > 15 %}
+            <p class="text-center  small">Showing first 15 records...</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="text-center py-5">
+    <i class="bi bi-database-exclamation display-1 "></i>
+    <p class="mt-3">No data integrated yet. Use the form above to generate records.</p>
+</div>
+{% endif %}
+{% endblock %}

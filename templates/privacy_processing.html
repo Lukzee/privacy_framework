@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Privacy Protection Engine</h1>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card h-100 p-3">
+            <h5>1. Identity Hashing</h5>
+            <p class="small ">Mask Student IDs using salted SHA-256 hashing to prevent direct identification.</p>
+            <form action="{{ url_for('apply_privacy') }}" method="POST">
+                <input type="hidden" name="action" value="hashing">
+                <button type="submit" class="btn btn-outline-primary w-100">Apply Hashing</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 p-3">
+            <h5>2. K-Anonymity (k=5)</h5>
+            <p class="small ">Generalize ages into ranges and suppress names to prevent re-identification.</p>
+            <form action="{{ url_for('apply_privacy') }}" method="POST">
+                <input type="hidden" name="action" value="k-anonymity">
+                <button type="submit" class="btn btn-outline-primary w-100">Apply K-Anonymity</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 p-3">
+            <h5>3. Differential Privacy</h5>
+            <p class="small ">Add Laplace noise to sensitive metrics like library usage for statistical privacy.</p>
+            <form action="{{ url_for('apply_privacy') }}" method="POST">
+                <input type="hidden" name="action" value="differential-privacy">
+                <button type="submit" class="btn btn-outline-primary w-100">Apply DP Noise</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% if processed_data %}
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">Privacy Transformation Result: {{ action|title }}</h5>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-sm">
+                <thead>
+                    <tr>
+                        <th>Original Student ID</th>
+                        <th>Processed Student ID / Info</th>
+                        <th>Age</th>
+                        <th>Name</th>
+                        <th>Library Usage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in range(10) %}
+                    {% set orig = original_data[i] %}
+                    {% set proc = processed_data[i] %}
+                    <tr>
+                        <td>{{ orig.student_id }}</td>
+                        <td class="text-truncate" style="max-width: 200px;">
+                            <code class="{% if action == 'hashing' %}text-warning{% else %}text-info{% endif %}">
+                                {{ proc.student_id }}
+                            </code>
+                        </td>
+                        <td>
+                            <span class="{% if action == 'k-anonymity' %}badge bg-info{% endif %}">
+                                {{ proc.age }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="{% if action == 'k-anonymity' %}text-danger{% endif %}">
+                                {{ proc.name }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="{% if action == 'differential-privacy' %}text-warning fw-bold{% endif %}">
+                                {{ proc.library_usage }}
+                            </span>
+                            {% if action == 'differential-privacy' %}
+                            <small class="">(Orig: {{ orig.library_usage }})</small>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="alert alert-info">
+    <i class="bi bi-info-circle me-2"></i> Select a privacy protection module above to see the transformation results.
+</div>
+{% endif %}
+{% endblock %}

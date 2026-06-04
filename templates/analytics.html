@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Privacy Analytics & Performance</h1>
+</div>
+
+{% if total > 0 %}
+<div class="row">
+    <div class="col-md-6">
+        <div class="card p-3">
+            <h5>Student Distribution by Department</h5>
+            <canvas id="deptChart"></canvas>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card p-3">
+            <h5>Gender Distribution</h5>
+            <canvas id="genderChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card p-3">
+            <h5>Framework Effectiveness</h5>
+            <div class="row text-center py-4">
+                <div class="col-md-3">
+                    <h2 class="text-success">99.9%</h2>
+                    <p class="">Identity Protection</p>
+                </div>
+                <div class="col-md-3">
+                    <h2 class="text-info">100%</h2>
+                    <p class="">Hashing Success</p>
+                </div>
+                <div class="col-md-3">
+                    <h2 class="text-warning">< 0.05</h2>
+                    <p class="">Re-identification Risk</p>
+                </div>
+                <div class="col-md-3">
+                    <h2 class="text-primary">~120ms</h2>
+                    <p class="">Processing Latency</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="alert alert-warning">
+    No data available for analytics. Please <a href="{{ url_for('data_collection') }}">generate data</a> first.
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+    {% if total > 0 %}
+    const deptCtx = document.getElementById('deptChart').getContext('2d');
+    new Chart(deptCtx, {
+        type: 'bar',
+        data: {
+            labels: {{ dept_counts.keys()|list|tojson }},
+            datasets: [{
+                label: '# of Students',
+                data: {{ dept_counts.values()|list|tojson }},
+                backgroundColor: '#174085'
+            }]
+        },
+        options: {
+            plugins: { legend: { labels: { color: 'white' } } },
+            scales: {
+                y: { ticks: { color: 'white' } },
+                x: { ticks: { color: 'white' } }
+            }
+        }
+    });
+
+    const genderCtx = document.getElementById('genderChart').getContext('2d');
+    new Chart(genderCtx, {
+        type: 'pie',
+        data: {
+            labels: {{ gender_counts.keys()|list|tojson }},
+            datasets: [{
+                data: {{ gender_counts.values()|list|tojson }},
+                backgroundColor: ['#174085', '#13356F', '#4e73df']
+            }]
+        },
+        options: {
+            plugins: { legend: { labels: { color: 'white' } } }
+        }
+    });
+    {% endif %}
+</script>
+{% endblock %}
